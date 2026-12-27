@@ -1,0 +1,46 @@
+/*! © 2026 slashwhat. MIT License. */
+/* Keep the same mounted planner while the text client is active. */
+.app-header, .header-right, .config-buttons { flex-wrap: wrap; row-gap: var(--space-sm); }
+#splitter[hidden], #ai-panel[hidden], .ai-mode .app-header, .ai-mode .app-footer { display: none; }
+#ai-link { min-width: 3rem; justify-content: center; }
+
+/* Restore browser defaults only on the console. The same file buttons
+   return to their original themed containers when switching to Planner. */
+html:has(body.ai-mode), body.ai-mode, .ai-mode .app-layout, .ai-mode .main-content,
+.ai-mode .vlan-migration, .ai-mode .vlan-migration *, .ai-mode .vlan-migration::backdrop,
+.ai-mode #vlan-recovery, .ai-mode #vlan-recovery *,
+#ai-panel, #ai-panel *, .ai-mode #toast-container, .ai-mode #toast-container * {
+  all: revert;
+}
+.ai-mode .vlan-migration .vlan-migration-rows { max-height: 48vh; overflow: auto; }
+#ai-panel textarea {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+#ai-panel .config-buttons { display: inline; }
+#ai-panel { overflow-wrap: anywhere; }
+.ai-mode #toast-container .toast-icon, .ai-mode #toast-container .toast-progress { display: none; }
+
+#ai-review { padding: .75rem; border-inline-start: .3rem solid currentColor; }
+tr.ai-changed > td:first-child { box-shadow: inset .3rem 0 currentColor; }
+tr.ai-changed { outline: 1px dashed currentColor; outline-offset: -2px; }
+
+/* Keep long snapshots and untrusted labels within the review dialog. */
+#plan-link { max-width: min(32rem, 90vw); max-height: 85vh; margin: auto; overflow: auto; }
+#plan-link [hidden] { display: none; }
+#plan-link pre { max-height: 36vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+#share-url { width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+body:not(.ai-mode) #plan-link {
+  background: var(--bg-primary); color: var(--text-primary); padding: 1.5rem;
+  border: 1px solid var(--border); border-radius: 12px;
+}
+body:not(.ai-mode) #plan-link::backdrop { background: rgb(0 0 0 / 55%); }
+body:not(.ai-mode) #plan-link p { margin: 1rem 0; line-height: 1.5; }
+body:not(.ai-mode) #plan-link div { display: flex; gap: .5rem; justify-content: flex-end; margin-top: 1rem; }
+body:not(.ai-mode) #plan-link :is(pre, textarea) {
+  padding: .75rem; border-radius: 6px; background: var(--bg-secondary);
+  color: var(--text-primary); border: 1px solid var(--border); font-size: .875rem;
+}
+body:not(.ai-mode) #link-action { background: var(--accent); color: var(--bg-primary); }
+.ai-mode #plan-link :where(button, h2, p) { all: revert; }

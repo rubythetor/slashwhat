@@ -1,0 +1,221 @@
+/*! © 2026 slashwhat. MIT License. */
+/* about-content.css — Secondary-page content blocks: stats, tables, concept cards and diagrams. */
+
+/* ── Stats grid ────────────────────────────────────────── */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.stat-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent-c1, var(--border));
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:nth-child(3n+2) { border-top-color: var(--accent-c2, var(--border)); }
+.stat-card:nth-child(3n)   { border-top-color: var(--accent-c3, var(--border)); }
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); }
+
+.stat-number {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  animation: stat-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes stat-glow {
+  0%   { text-shadow: none; }
+  100% { text-shadow: 0 0 12px color-mix(in srgb, var(--accent-c1, #7DD3FC) 40%, transparent); }
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+}
+
+/* ── Data tables ───────────────────────────────────────── */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin: 12px 0;
+}
+
+.data-table th {
+  text-align: left;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table td {
+  padding: 7px 12px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--surface);
+}
+
+.data-table .num { text-align: right; font-family: var(--font-mono); }
+
+.data-table .row-total td {
+  font-weight: 700;
+  color: var(--text-primary);
+  border-top: 1px solid var(--border);
+}
+
+/* ── Concept cards (How It Works tab) ──────────────────── */
+
+.concept-card {
+  margin: 0 0 24px;
+  padding: 20px 20px 20px 18px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-c1, var(--border));
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.concept-card + .concept-card { border-left-color: var(--accent-c2, var(--border)); }
+.concept-card + .concept-card + .concept-card { border-left-color: var(--accent-c3, var(--border)); }
+.concept-card + .concept-card + .concept-card + .concept-card { border-left-color: var(--accent-c1, var(--border)); }
+.concept-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); }
+
+.concept-card h3 {
+  margin: 0 0 10px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.concept-card p { margin: 0 0 10px; }
+.concept-card p:last-child { margin: 0; }
+
+.feature-list,
+.cycle-list {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  padding-left: 20px;
+  margin: 8px 0 12px;
+}
+
+.feature-list li,
+.cycle-list li {
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+/* ── Time split bar (The Process tab) ──────────────────── */
+
+.time-split { margin: 16px 0 20px; }
+
+.time-bar {
+  display: flex;
+  border-radius: 6px;
+  overflow: hidden;
+  height: 32px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.time-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.seg-feature { background: #3b82f6; }
+.seg-polish  { background: #8b5cf6; }
+.seg-quality { background: #22c55e; }
+.seg-infra   { background: #f59e0b; }
+.seg-bugfix  { background: #ef4444; }
+
+/* ── Architecture layer diagram ────────────────────────── */
+
+.layer-diagram {
+  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.layer {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+
+.layer h4 {
+  font-size: 0.85rem;
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+}
+
+.layer > p {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.layer-core  { border-left: 3px solid var(--accent-c1, var(--success)); }
+.layer-views { border-left: 3px solid var(--accent-c2, var(--info)); }
+.layer-ui    { border-left: 3px solid var(--accent-c3, var(--warning)); }
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 6px;
+}
+
+.module {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  padding: 6px 8px;
+  background: var(--surface);
+  border-radius: 4px;
+  line-height: 1.4;
+}
+
+.module strong {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--text-primary);
+}
+
+/* ── Test types ────────────────────────────────────────── */
+
+.test-types {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.test-type {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.test-type h4 { font-size: 0.85rem; margin: 0 0 6px; }
+.test-type p { font-size: 0.8rem; margin: 0; }

@@ -1,0 +1,24 @@
+/*! © 2026 slashwhat. MIT License. */
+.split-to-menu { width: 330px; }
+.split-to-title { font-size: 1rem; margin: 0; padding: 10px 12px 4px; }
+.split-to-hint { font-size: 0.8rem; line-height: 1.45; margin: 0; padding: 4px 12px 10px; color: var(--text-secondary); }
+.split-to-option {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  padding: 8px 12px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.split-to-option:hover { background: var(--surface-hover); }
+/* Disabled choices retain readable explanations and remain keyboard reachable. */
+.split-to-option[aria-disabled="true"] { cursor: default; color: var(--text-secondary); }
+.split-to-reason { display: block; font-size: 0.75rem; margin-top: 3px; line-height: 1.3; }
+.splitter-divide-link[aria-haspopup="dialog"]:focus-visible, .split-to-option:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (forced-colors: active) {
+  .split-to-option { color: ButtonText; border-color: ButtonText; }
+  .splitter-divide-link[aria-haspopup="dialog"]:focus-visible, .split-to-option:focus-visible { outline-color: Highlight; }
+}

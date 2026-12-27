@@ -1,0 +1,62 @@
+{
+  "usage": "Read /ai-instructions first. Sample IDs assume a new empty plan. Substitute IDs from your previews. Never reset existing work to match an example. For progressivePreview replace the full input each time and apply only the final reviewed batch. In workflows each step is a separate transaction.",
+  "contractVersion": 3,
+  "progressivePreview": {
+    "previews": [
+      [
+        {"action":"add","cidr":"192.0.2.0/24","name":"Office"}
+      ],
+      [
+        {"action":"add","cidr":"192.0.2.0/24","name":"Office"},
+        {"action":"setVlan","forestId":0,"template":"{seq 100:1}"},
+        {"action":"split","nodeId":0,"prefix":26}
+      ],
+      [
+        {"action":"add","cidr":"192.0.2.0/24","name":"Office"},
+        {"action":"setVlan","forestId":0,"template":"{seq 100:1}"},
+        {"action":"split","nodeId":0,"prefix":26},
+        {"action":"setName","nodeId":3,"name":"Staff"},
+        {"action":"setName","nodeId":4,"name":"Guests"},
+        {"action":"setName","nodeId":5,"name":"Phones"},
+        {"action":"setName","nodeId":6,"name":"Printers"}
+      ]
+    ]
+  },
+  "workflows": [
+    {
+      "name": "Four equal office networks with sequential VLANs",
+      "steps": [
+        { "action": "add", "cidr": "192.0.2.0/24", "name": "Office" },
+        [
+          { "action": "setVlan", "forestId": 0, "template": "{seq 100:1}" },
+          { "action": "split", "nodeId": 0, "prefix": 26 }
+        ]
+      ],
+      "expectedVlans": [100, 101, 102, 103],
+      "expectedLeaves": 4
+    },
+    {
+      "name": "Divide an IPv6 site between two teams",
+      "steps": [
+        { "action": "add", "cidr": "2001:db8::/63", "name": "Site" },
+        { "action": "split", "nodeId": 0 },
+        [
+          { "action": "setName", "nodeId": 1, "name": "Engineering" },
+          { "action": "setName", "nodeId": 2, "name": "Operations" }
+        ]
+      ],
+      "expectedLeaves": 2
+    },
+    {
+      "name": "Intentional duplicate space requires allowOverlap for propose. Check getOverlaps()",
+      "steps": [
+        [
+          { "action": "add", "cidr": "198.51.100.0/24", "name": "Existing" },
+          { "action": "add", "cidr": "198.51.100.128/25", "name": "Proposed" }
+        ]
+      ],
+      "expectedOverlaps": [0, 1],
+      "expectedLeaves": 2
+    }
+  ]
+}

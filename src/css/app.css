@@ -1,0 +1,14 @@
+/*! © 2026 slashwhat. MIT License. */
+/* App CSS entrypoint isolates splitter-only rules from documentation pages. */
+@import './calculator.css';
+@import './table-layout.css';
+@import './table-cells.css';
+@import './table-extras.css';
+@import './hero.css';
+@import './column-controls.css';
+@import './color-controls.css';
+@import './responsive.css';
+@import './vlan-migration.css';
+@import './excel-theme.css';
+@import './split-to.css';
+@import './console.css';

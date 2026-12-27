@@ -1,0 +1,79 @@
+# Static response headers. The optional analytics origins do not affect planning.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=2592000
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; font-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+/
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/ai
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/ai/
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/ai/index.html
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/ai-instructions
+  Cache-Control: no-cache, must-revalidate
+
+/ai-instructions/
+  Cache-Control: no-cache, must-revalidate
+
+/ai-instructions/index.html
+  Cache-Control: no-cache, must-revalidate
+
+/ai/*.json
+  Cache-Control: no-cache, must-revalidate
+
+/llms.txt
+  Cache-Control: no-cache, must-revalidate
+
+/index.html
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/about.html
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/docs.html
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/getting-started.html
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/strategy.html
+  Cache-Control: no-cache, no-store, must-revalidate
+
+# Pages also serves extensionless document URLs. Give those canonical routes
+# the same revalidation policy as their .html counterparts.
+/index
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/about
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/docs
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/getting-started
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/strategy
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Image filenames are not content-hashed by the build, so they must not be
+# immutable: a replaced logo would stay stale at the edge and in browsers for
+# a year. A one-day lifetime keeps repeat visits cheap and updates timely.
+/img/*
+  Cache-Control: public, max-age=86400

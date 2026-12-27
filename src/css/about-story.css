@@ -1,0 +1,124 @@
+/*! © 2026 slashwhat. MIT License. */
+/* about-story.css — Story formats, footer, callouts and the responsive overrides that must load last. */
+
+/* ── Play format (The Review tab) ─────────────────────── */
+
+.play-setting {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-radius: 6px;
+}
+
+.play-cast {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 6px;
+  margin: 0 0 20px;
+}
+
+.play-cast-member {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  padding: 6px 10px;
+  background: var(--surface);
+  border-radius: 4px;
+}
+
+.play-cast-member strong {
+  color: var(--accent-c1, var(--text-primary));
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.play-scene {
+  font-size: 0.9rem;
+  margin: 28px 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.play-line {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin: 0 0 10px;
+  line-height: 1.55;
+}
+
+.play-char {
+  color: var(--accent-c1, var(--text-primary));
+  font-weight: 700;
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+}
+
+.play-char.char-maya     { color: var(--accent-c1, #7DD3FC); }
+.play-char.char-justin   { color: var(--accent-c2, #86EFAC); }
+.play-char.char-pablo    { color: var(--accent-c3, #FCA5A5); }
+.play-char.char-cucumber { color: #a78bfa; }
+.play-char.char-franklin { color: #fbbf24; }
+.play-char.char-sissy    { color: #f472b6; }
+.play-char.char-roxy     { color: #34d399; }
+.play-char.char-tomas    { color: #fb923c; }
+.play-char.char-nkechi   { color: #22d3ee; }
+.play-char.char-lead     { color: var(--text-primary); }
+
+.play-dir {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  padding: 8px 16px;
+  margin: 12px 0;
+  border-left: 2px solid var(--border);
+}
+
+/* ── License footer ────────────────────────────────────── */
+
+.about-footer {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px var(--space-xl) 32px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+.about-footer p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.about-footer a {
+  color: var(--accent-c1, var(--text-secondary));
+  text-decoration: none;
+}
+
+.about-footer a:hover { text-decoration: underline; }
+
+/* ── Opinion callout (Strategy page) ────────────────────── */
+
+.opinion-callout {
+  border-left: 3px solid #ef4444;
+  padding: 12px 16px;
+  margin: 16px 0;
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.opinion-callout strong {
+  color: #ef4444;
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .about-content { padding: 16px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .module-grid { grid-template-columns: 1fr; }
+  .test-types { grid-template-columns: 1fr; }
+  .tab { padding: 8px 10px; font-size: 0.7rem; }
+  .time-segment span { font-size: 0.55rem; }
+}

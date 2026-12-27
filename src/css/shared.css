@@ -1,0 +1,7 @@
+/*! © 2026 slashwhat. MIT License. */
+/* Shared CSS entrypoint keeps the common cascade reusable across every page. */
+@import './reset.css';
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './components.css';

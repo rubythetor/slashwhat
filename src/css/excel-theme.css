@@ -1,0 +1,40 @@
+/*! © 2026 slashwhat. MIT License. */
+/* Keep the Excel sheet light and legible inside either page appearance; palette modes still own row fills. */
+.splitter-table[data-color-theme="Excel"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f3f5f2;
+  --text-primary: #1e293b;
+  --text-muted: #526456;
+  --accent: #217346;
+  --accent-hover: #14532d;
+  --border: #c9d1c9;
+  --input-valid: #166534;
+  --input-invalid: #b91c1c;
+  background: #ffffff;
+  border: 1px solid #c9d1c9;
+}
+.splitter-table[data-color-theme="Excel"] td {
+  border: 1px solid #d5dbd5;
+}
+.splitter-table[data-color-theme="Excel"] th {
+  /* Header hover labels and keyboard outlines must contrast with Excel green. */
+  --text-primary: #ffffff;
+  --accent: #ffffff;
+  background: #217346;
+  color: #ffffff;
+  border: 1px solid #185b37;
+  font-family: "Segoe UI", Arial, sans-serif;
+  letter-spacing: normal;
+}
+.splitter-table[data-color-theme="Excel"] th button { color: #ffffff; }
+/* Split/Join labels remain distinguishable and readable against the green header. */
+.splitter-table[data-color-theme="Excel"] th[data-col="join"] span:first-child { color: #d7f5df !important; }
+.splitter-table[data-color-theme="Excel"] th[data-col="join"] span:last-child { color: #ffd7d7 !important; }
+.splitter-table[data-color-theme="Excel"] .tree-header-cell {
+  background: #e2f0d9 !important;
+  color: #1e293b !important;
+  border-color: #c9d1c9 !important;
+}
+.splitter-table[data-color-theme="Excel"] .tree-header-arrow,
+.splitter-table[data-color-theme="Excel"] .tree-header-chevron { color: #217346; }
+.splitter-table[data-color-theme="Excel"] .tree-header-delete { color: #b42318; }

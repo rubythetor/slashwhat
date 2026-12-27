@@ -1,0 +1,610 @@
+<!-- © 2026 slashwhat. MIT License. -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — slashwhat Visual Subnet Calculator</title>
+  <meta name="description" content="How slashwhat was built: a network engineer and AI coding agent built a visual subnet calculator from scratch using natural language prompts. Architecture, testing, and the Brewery Story.">
+  <link rel="canonical" href="https://slashwhat.net/about.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://slashwhat.net/about.html">
+  <meta property="og:title" content="About — slashwhat Visual Subnet Calculator">
+  <meta property="og:description" content="How a network engineer and AI coding agent built a visual subnet calculator from scratch using natural language prompts.">
+  <meta property="og:image" content="https://slashwhat.net/img/og-image.png">
+  <meta property="og:site_name" content="slashwhat">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About — slashwhat Visual Subnet Calculator">
+  <meta name="twitter:description" content="How a network engineer built a subnet calculator without writing code.">
+  <meta name="twitter:image" content="https://slashwhat.net/img/og-image.png">
+  <meta property="article:published_time" content="2025-02-01">
+  <meta name="keywords" content="AI coding, subnet calculator, software architecture, browser testing, Claude AI, pair programming">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About — slashwhat Visual Subnet Calculator",
+    "description": "How a network engineer and AI coding agent built a visual subnet calculator from scratch using natural language prompts.",
+    "url": "https://slashwhat.net/about.html",
+    "isPartOf": { "@type": "WebApplication", "name": "slashwhat", "url": "https://slashwhat.net/" }
+  }
+  </script>
+  <link rel="icon" href="assets/favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="assets/favicon-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/guide.css">
+</head>
+<body>
+<div class="app-layout">
+
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="app-header-left">
+      <a href="index.html" class="about-logo-link">
+        <img src="img/logo-dark.png" alt="slashwhat" class="app-logo"
+             width="823" height="199" data-theme-logo>
+      </a>
+    </div>
+    <div class="header-right">
+      <a href="index.html" class="back-to-app">&larr; Return to app</a>
+      <div class="theme-toggle-wrapper">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <input type="checkbox" class="toggle" id="theme-toggle" aria-label="Toggle theme">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </div>
+    </div>
+  </header>
+
+  <main class="about-content">
+
+    <h1 class="about-title">About the Codebase</h1>
+
+    <nav class="tab-bar" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="how-it-works">How It Works</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="process">Process</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="testing">Testing</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="rules">Design</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="code">See the Code</button>
+      <button class="tab tab-accent" role="tab" aria-selected="false" data-tab="brewery">Brewery Story</button>
+    </nav>
+
+    <!-- ══════════════════════════════════════════ OVERVIEW ══════ -->
+    <section class="tab-panel active" id="panel-overview" role="tabpanel">
+
+      <h2>An experiment in vibe coding</h2>
+      <p>
+        slashwhat is a visual subnet splitter. It lets network engineers type a
+        CIDR block and interactively divide and join subnets in a color-coded
+        table &mdash; instantly, in the browser, with zero backend. The
+        project was inspired by David C's
+        <a href="https://www.davidc.net/sites/default/subnets/subnets.html"
+           target="_blank" rel="noopener">Visual Subnet Calculator</a>.
+      </p>
+      <p>
+        <strong>Every single line of code was written by Claude Code</strong>
+        (Anthropic's AI coding agent). Every JavaScript module, every CSS file,
+        every unit test, every build script, this about page, the
+        <a href="docs.html">docs page</a>, the
+        <a href="getting-started.html">getting started guide</a>, the
+        <a href="strategy.html">subnetting strategy guide</a> &mdash;
+        literally everything. No human wrote any code. The project was
+        authored &mdash; that is, directed, reviewed, and prompted &mdash; by a
+        network engineer who cannot write code. Claude Code was the sole
+        developer across 77 commits over 4 days.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-number">{{STAT_TOTAL_LINES}}</div><div class="stat-label">Total lines</div></div>
+        <div class="stat-card"><div class="stat-number">{{STAT_TEST_COUNT}}</div><div class="stat-label">Unit tests</div></div>
+        <div class="stat-card"><div class="stat-number">95%+</div><div class="stat-label">Line coverage</div></div>
+        <div class="stat-card"><div class="stat-number">77</div><div class="stat-label">Git commits</div></div>
+        <div class="stat-card"><div class="stat-number">25</div><div class="stat-label">Coding sessions</div></div>
+        <div class="stat-card"><div class="stat-number">4</div><div class="stat-label">Days to build</div></div>
+        <div class="stat-card"><div class="stat-number">0</div><div class="stat-label">npm dependencies</div></div>
+      </div>
+
+      <h3>Lines of code by category</h3>
+      <table class="data-table">
+        <thead><tr><th>Category</th><th class="num">Lines</th></tr></thead>
+        <tbody>
+          <tr><td>JavaScript (source)</td><td class="num">{{STAT_JS_LINES}}</td></tr>
+          <tr><td>CSS</td><td class="num">{{STAT_CSS_LINES}}</td></tr>
+          <tr><td>HTML</td><td class="num">{{STAT_HTML_LINES}}</td></tr>
+          <tr><td>Unit tests</td><td class="num">{{STAT_TEST_LINES}}</td></tr>
+          <tr><td>Tooling scripts</td><td class="num">{{STAT_CI_LINES}}</td></tr>
+          <tr class="row-total"><td>Total</td><td class="num">{{STAT_TOTAL_LINES}}</td></tr>
+        </tbody>
+      </table>
+
+      <h3>What "zero dependencies" means</h3>
+      <p>
+        The planner runs with native JavaScript modules and browser APIs.
+        The optional static build bundles assets with esbuild. Unit tests use
+        the built-in Node.js test runner.
+      </p>
+    </section>
+
+    <!-- ═══════════════════════════════════════ HOW IT WORKS ══════ -->
+    <section class="tab-panel" id="panel-how-it-works" role="tabpanel">
+
+      <h2>Everything lives in the browser</h2>
+      <p>
+        All planner operations run locally. When you type a CIDR block
+        and press Enter, everything happens in your browser's memory. The page
+        could work offline after the first load.
+      </p>
+
+      <div class="concept-card">
+        <h3>One planner, two views</h3>
+        <p>The table and the <a href="/ai">AI interface</a> use the same commands as <code>window.slashwhat</code>.
+          A preview works on a draft and leaves the live trees and ID counters untouched.
+          A successful batch becomes a single undo step and schedules one local save.
+          A revision number lets clients detect intervening edits, including undo and redo.</p>
+        <p>The agent console fits fixed and variable-sized requests into aligned ranges.
+          It checks the proposed leaves for overlaps and invalid VLANs before publishing the reviewed draft. No model runs on the page.
+          The external agent you choose may receive plan data if you give it access.</p>
+      </div>
+
+      <div class="concept-card">
+        <h3>The object model: a forest of binary trees</h3>
+        <p>
+          The core data structure is a <strong>forest</strong> &mdash; an array
+          of binary trees. Each tree starts from a single CIDR block that you
+          type in. When you split a /24 into two /25s, the original node gains
+          two children. Split again and those children gain children. The tree
+          can grow to any depth the IP address space allows.
+        </p>
+        <p>
+          Joining reverses this: select two sibling subnets and they merge back
+          into their parent. The tree structure means splits and joins are always
+          mathematically correct &mdash; you can only split a node into its two
+          halves, and you can only join nodes that share a parent.
+        </p>
+        <p>
+          Each node in the tree carries metadata: a name, description, notes,
+          section ID, and VLAN assignment. When you split a node, children can
+          inherit the parent's metadata. When you join two nodes that both have
+          names, a conflict resolution popup lets you pick which to keep.
+        </p>
+        <pre><code>Forest (array of trees)
+  Tree 1: 10.0.0.0/8
+    10.0.0.0/9
+      10.0.0.0/10  "Servers"
+      10.64.0.0/10 "Clients"
+    10.128.0.0/9   "DMZ"
+
+  Tree 2: 192.168.0.0/16
+    192.168.0.0/17   "Office"
+    192.168.128.0/17 "Lab"</code></pre>
+      </div>
+
+      <div class="concept-card">
+        <h3>State serialization: one object captures everything</h3>
+        <p>
+          A single function &mdash; <code>serializeForest()</code> &mdash; walks
+          every tree and every node to produce a plain JavaScript object that
+          captures the entire application state: every subnet, every name, every
+          display setting, column order, visibility, and color theme. This object
+          is about 5&ndash;10 KB as JSON text.
+        </p>
+        <p>
+          These five features use the same plan data.
+        </p>
+        <ul class="feature-list">
+          <li><strong>Autosave</strong> &mdash; after every action, state is
+            serialized and written to <code>localStorage</code>. Refresh the
+            page and everything comes back exactly as you left it.</li>
+          <li><strong>Save/Load</strong> &mdash; the same JSON is written to a
+            file you download, and loaded from a file you upload.</li>
+          <li><strong>Share</strong> groups addresses and IDs by byte, omits default settings
+            and uses the browser’s gzip compressor. The link carries the snapshot after
+            <code>#p1=</code>. The receiving browser validates it before offering to load it.</li>
+          <li><strong>Export</strong> &mdash; CSV export walks the same
+            serialized structure to produce tabular output.</li>
+          <li><strong>Undo/Redo</strong> &mdash; each action captures a snapshot
+            that can be restored later.</li>
+        </ul>
+      </div>
+
+      <div class="concept-card">
+        <h3>How Ctrl+Z works</h3>
+        <p>
+          The app keeps eight levels of undo in memory. Before a successful
+          action (split, join, edit a name, change a color), the action controller
+          serializes the current state into a JSON snapshot.
+        </p>
+        <p>
+          When you press Ctrl+Z, the system pops the most recent snapshot from
+          the undo stack, pushes the <strong>current</strong> state onto the redo
+          stack, then restores the popped snapshot. Ctrl+Shift+Z does the
+          reverse. If you take a new action after undoing, the redo stack is
+          cleared &mdash; the standard behavior users expect.
+        </p>
+        <p>
+          At ~10 KB per snapshot, eight levels costs about 80 KB of memory. The
+          undo manager has no DOM access &mdash; it stores and returns opaque
+          strings. Restores render and save explicitly without pretending the
+          undo itself was a new user mutation.
+        </p>
+      </div>
+
+      <div class="concept-card">
+        <h3>The render cycle</h3>
+        <p>
+          Every successful state change flows through the same four steps.
+        </p>
+        <ol class="cycle-list">
+          <li><strong>Snapshot</strong> &mdash; capture the pre-action state for
+            one predictable undo step.</li>
+          <li><strong>Mutate</strong> &mdash; change the tree model (split, join,
+            edit) or a display setting.</li>
+          <li><strong>Derive and render</strong> &mdash; build one DOM-free table
+            view-model, then replace only the affected tree body when its global
+            table geometry is unchanged. Structural changes fall back to a full
+            render.</li>
+          <li><strong>Save</strong> &mdash; debounce serialization to
+            <code>localStorage</code>, then flush pending work on page exit.</li>
+        </ol>
+        <p>
+          There is still no React, state-management library, or virtual DOM. The
+          tree model remains the single source of truth. Durable click, input,
+          and keyboard handlers are delegated once, so scoped or full renders do
+          not accumulate listeners.
+        </p>
+      </div>
+
+      <div class="concept-card">
+        <h3>The VLAN macro language</h3>
+        <p>
+          The VLAN column supports a small expression language called VML (VLAN
+          Macro Language). Instead of manually typing VLAN IDs for every subnet,
+          you write a template like <code>100 + {o3}</code> and the system
+          evaluates it for each row, substituting <code>{o3}</code> with the
+          third octet of that row's IP address.
+        </p>
+        <p>The order of operations matters. In older plans, a formula
+          that should have produced 156 produced 103. The fix preserves every
+          operation boundary. A frozen historical interpreter now checks old
+          plans before restoration, so correcting the evaluator cannot silently
+          change a saved assignment. Recovery keeps the original bytes available
+          and pauses autosave while the user decides.</p>
+        <p>
+          VML supports +, - and *, evaluated left to right. Variables include
+          <code>{o1}</code> through <code>{o4}</code>, <code>{mask}</code>
+          and <code>{id}</code>. Digit slicing uses <code>{o3 l}</code>,
+          <code>{o3 r}</code>, <code>{o3 ll}</code> and <code>{o3 rr}</code>.
+          Adjacent values are concatenated; <code>{seq 100:1}</code> generates
+          sequential IDs. Invalid syntax stays in the editor for correction.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ THE PROCESS ══════ -->
+    <section class="tab-panel" id="panel-process" role="tabpanel">
+
+      <h2>How a network engineer built an app without writing code</h2>
+      <p>
+        The author of slashwhat is a network engineer. Not a developer, not
+        a CS grad, not someone who writes JavaScript on weekends. The entire
+        project was built by giving natural-language instructions to Claude Code
+        (Anthropic's AI coding agent running in a terminal) and reviewing what
+        it produced.
+      </p>
+      <p>
+        The author described a task, tried the result in a browser, then
+        asked for adjustments. A request as short as “add a VLAN column”
+        led to questions about numbering, inheritance and what should
+        happen when two networks join.
+      </p>
+
+      <h3>Where the time went</h3>
+      <p>
+        The 77 commits break down into five categories. Less than a third of the
+        work was building new features &mdash; the majority went into quality
+        assurance, polish, infrastructure, and bug fixes.
+      </p>
+
+      <div class="time-split">
+        <div class="time-bar">
+          <div class="time-segment seg-feature" style="width: 31.2%"><span>Feature 31%</span></div>
+          <div class="time-segment seg-polish" style="width: 20.8%"><span>Polish 21%</span></div>
+          <div class="time-segment seg-quality" style="width: 18.2%"><span>QA 18%</span></div>
+          <div class="time-segment seg-infra" style="width: 16.9%"><span>Infra 17%</span></div>
+          <div class="time-segment seg-bugfix" style="width: 12.9%"><span>Fix 13%</span></div>
+        </div>
+      </div>
+
+      <table class="data-table">
+        <thead><tr><th>Category</th><th class="num">Commits</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td>Features</td><td class="num">24</td><td>Forest mode, VLAN macros, undo/redo, color themes, naming modes</td></tr>
+          <tr><td>Polish</td><td class="num">16</td><td>Logo, hero animation, column controls, padding adjustments, UX tweaks</td></tr>
+          <tr><td>Quality / Audit</td><td class="num">14</td><td>Code review, test coverage, input validation, why-comments</td></tr>
+          <tr><td>Infrastructure</td><td class="num">13</td><td>Browser tests, static assets, esbuild</td></tr>
+          <tr><td>Bug fixes</td><td class="num">10</td><td>IPv6 parsing, race conditions, DOM leaks, XSS fix, layout shifts</td></tr>
+          <tr class="row-total"><td>Total</td><td class="num">77</td><td></td></tr>
+        </tbody>
+      </table>
+
+      <h3>What the human actually does</h3>
+      <p>
+        The human's role is closer to an architect or product manager than a
+        developer. Typical instructions ranged from high-level ("add a VLAN
+        column with a macro language") to pixel-level ("move the hint text one
+        line below the controls and add more spacing between the keyboard
+        shortcuts"). The human reviewed screenshots, caught visual bugs the AI
+        could not see, and made design decisions the AI could not make on its
+        own.
+      </p>
+      <p>
+        The AI handled everything else: architecture, implementation, testing,
+        debugging, security hardening, build system, and
+        the page you are reading right now.
+      </p>
+    </section>
+
+    <section class="tab-panel" id="panel-testing" role="tabpanel">
+      <h2>Testing a subnet planner</h2>
+      <p>A correct subnet calculation is only the first step. Can you split a
+        network, label it, undo the split and get exactly the same plan back?</p>
+      <div class="test-types">
+        <div class="test-type">
+          <h4>Address arithmetic</h4>
+          <p>Check both ends of each range. Two children must cover their parent
+            exactly, including the last address of an IPv6 block.</p>
+        </div>
+        <div class="test-type">
+          <h4>Editing in the browser</h4>
+          <p>Type a name and immediately click Divide. Both actions should work,
+            even when saving the name redraws the row.</p>
+        </div>
+        <div class="test-type">
+          <h4>Sharing a plan</h4>
+          <p>Open a link in a fresh browser and compare the addresses, notes,
+            VLANs, colors and column order with the original plan.</p>
+        </div>
+        <div class="test-type">
+          <h4>Preview and Apply</h4>
+          <p>Check that a preview leaves the plan alone and that Undo reverses
+            the entire approved batch in one step.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-rules" role="tabpanel">
+      <h2>Design principles</h2>
+      <div class="rules-section">
+        <h3>Keep the math independent</h3>
+        <p>Address calculations work without a web page. The visual table
+          and the AI console use the same subnet operations.</p>
+      </div>
+      <div class="rules-section">
+        <h3>Keep plans portable</h3>
+        <p>Save a JSON file to continue editing later. Export a CSV to read
+          the visible columns in a spreadsheet. Both happen in your browser.</p>
+      </div>
+      <div class="rules-section">
+        <h3>Explain the edge cases</h3>
+        <p>When a calculation needs an exception, record why and give it a
+          test. A two-address point-to-point network is a good example.</p>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════ SEE THE CODE ══════ -->
+    <section class="tab-panel" id="panel-code" role="tabpanel">
+
+      <h2>Browse the source</h2>
+      <p>
+        The full source is on <a href="https://github.com/rubythetor/slashwhat" target="_blank" rel="noopener">GitHub</a>.
+        Click any module below to view its source code with comments. Every
+        function has a "why" comment explaining its purpose &mdash; these
+        comments are the clues that let the next AI agent (or human) understand
+        the intent behind the code.
+      </p>
+
+      <div class="layer-diagram">
+        <div class="layer layer-core">
+          <h4>src/js/core/ &mdash; Pure logic (22 modules)</h4>
+          <p>No DOM. No side effects. Testable in isolation.</p>
+          <div class="module-grid">
+            <div class="module" data-path="core/review.js"><strong>review.js</strong> Leaf changes, VLANs and conflicts</div>
+            <div class="module" data-path="core/subnet.js"><strong>subnet.js</strong> Subnet class: address math, masks, host counts</div>
+            <div class="module" data-path="core/magic-link.js"><strong>magic-link.js</strong> Versioned plan links and bounded gzip decoding</div>
+            <div class="module" data-path="core/config.js"><strong>config.js</strong> Serialize / deserialize configurations</div>
+            <div class="module" data-path="core/vlan-macro.js"><strong>vlan-macro.js</strong> VLAN macro language parser and evaluator</div>
+            <div class="module" data-path="core/vlan-macro-legacy.js"><strong>vlan-macro-legacy.js</strong> Frozen historical calculations for recovery comparison</div>
+            <div class="module" data-path="core/vlan-migration.js"><strong>vlan-migration.js</strong> Detect changed assignments before restoring old plans</div>
+            <div class="module" data-path="core/ipv6.js"><strong>ipv6.js</strong> IPv6 parsing and compressed formatting</div>
+            <div class="module" data-path="core/config-validate.js"><strong>config-validate.js</strong> Config file validation rules</div>
+            <div class="module" data-path="core/config-limits.js"><strong>config-limits.js</strong> Shared editing and persistence capacity</div>
+            <div class="module" data-path="core/config-sanitize.js"><strong>config-sanitize.js</strong> Clamp saved display settings to supported values</div>
+            <div class="module" data-path="core/color-assign.js"><strong>color-assign.js</strong> 7 color strategies for row coloring</div>
+            <div class="module" data-path="core/split-to.js"><strong>split-to.js</strong> Detached equal-subnet previews and capacity checks</div>
+            <div class="module" data-path="core/splitter.js"><strong>splitter.js</strong> Binary tree: build, split, merge, traverse</div>
+            <div class="module" data-path="core/parse.js"><strong>parse.js</strong> User input parsing and display formatting</div>
+            <div class="module" data-path="core/ipv4.js"><strong>ipv4.js</strong> IPv4 parsing and validation</div>
+            <div class="module" data-path="core/bitmask.js"><strong>bitmask.js</strong> Bit manipulation for subnet masks</div>
+            <div class="module" data-path="core/constants.js"><strong>constants.js</strong> RFC special-use ranges and classful ranges</div>
+            <div class="module" data-path="core/naming.js"><strong>naming.js</strong> Hierarchical name labels and separator inheritance</div>
+            <div class="module" data-path="core/forest.js"><strong>forest.js</strong> Multi-tree forest management</div>
+            <div class="module" data-path="core/color-themes.js"><strong>color-themes.js</strong> 18 color palettes, 7 color modes</div>
+            <div class="module" data-path="core/undo.js"><strong>undo.js</strong> Fixed-depth undo/redo stack</div>
+          </div>
+        </div>
+
+        <div class="layer layer-views">
+          <h4>Application and agent interface</h4>
+          <div class="module-grid">
+            <div class="module" data-path="api/application.js"><strong>application.js</strong> Transactions, revisions and subscriptions</div>
+            <div class="module" data-path="api/commands.js"><strong>commands.js</strong> Shared command validation and edits</div>
+            <div class="module" data-path="api/display.js"><strong>display.js</strong> Display commands and shared layout rules</div>
+            <div class="module" data-path="api/queries.js"><strong>queries.js</strong> Detached plan data and command help</div>
+            <div class="module" data-path="api/action-controller.js"><strong>action-controller.js</strong> History, rendering and autosave</div>
+            <div class="module" data-path="ai/console.js"><strong>console.js</strong> JSON preview and apply controls</div>
+          </div>
+        </div>
+
+        <div class="layer layer-views">
+          <h4>src/js/views/ &mdash; DOM rendering</h4>
+          <p>HTML generation, event handlers, and interaction helpers.</p>
+          <div class="module-grid">
+            <div class="module" data-path="views/splitter-view.js"><strong>splitter-view.js</strong> Orchestrator: state, init, undo/redo</div>
+            <div class="module" data-path="views/layout-state.js"><strong>layout-state.js</strong> Independent Simple and Advanced layout restoration</div>
+            <div class="module" data-path="views/splitter-table-cycle.js"><strong>splitter-table-cycle.js</strong> Full and safe per-tree rendering</div>
+            <div class="module" data-path="views/table-view-model.js"><strong>table-view-model.js</strong> DOM-free derived table data</div>
+            <div class="module" data-path="views/render-scope.js"><strong>render-scope.js</strong> Full-versus-tree safety decisions</div>
+            <div class="module" data-path="views/split-to-actions.js"><strong>split-to-actions.js</strong> Menu previews and stale-plan checks</div>
+            <div class="module" data-path="views/split-to-menu.js"><strong>split-to-menu.js</strong> Accessible IPv4 target menu and entry points</div>
+            <div class="module" data-path="views/event-wiring.js"><strong>event-wiring.js</strong> One-time delegated handler coordination</div>
+            <div class="module" data-path="views/table-render.js"><strong>table-render.js</strong> Column defs, cell renderers, table header</div>
+            <div class="module" data-path="views/table-render-constants.js"><strong>table-render-constants.js</strong> Column metadata and header tooltips</div>
+            <div class="module" data-path="views/color-controls.js"><strong>color-controls.js</strong> Color mode picker, theme picker</div>
+            <div class="module" data-path="views/inline-edit.js"><strong>inline-edit.js</strong> Editing lifecycle, pointer actions, and keyboard focus</div>
+            <div class="module" data-path="views/table-events.js"><strong>table-events.js</strong> Durable delegated table interactions</div>
+            <div class="module" data-path="views/global-events.js"><strong>global-events.js</strong> Global controls, shortcuts, and unload behavior</div>
+            <div class="module" data-path="views/hero-animation.js"><strong>hero-animation.js</strong> Empty-state typing demo animation</div>
+            <div class="module" data-path="views/hero-animation-utils.js"><strong>hero-animation-utils.js</strong> Hero constants and typing helpers</div>
+            <div class="module" data-path="views/hero-seen.js"><strong>hero-seen.js</strong> Session-level onboarding dismissal state</div>
+            <div class="module" data-path="views/header-menus.js"><strong>header-menus.js</strong> Popup menus for range/number format</div>
+            <div class="module" data-path="views/tree-rows.js"><strong>tree-rows.js</strong> Tree header and data row generation</div>
+            <div class="module" data-path="views/plan-links.js"><strong>plan-links.js</strong> Share and review plan links</div>
+            <div class="module" data-path="views/config-io.js"><strong>config-io.js</strong> Save, load, autosave</div>
+            <div class="module" data-path="views/config-restoration.js"><strong>config-restoration.js</strong> Review, cancellation and guarded restoration lifecycle</div>
+            <div class="module" data-path="views/vlan-migration.js"><strong>vlan-migration.js</strong> Changed-assignment review and original-source recovery</div>
+            <div class="module" data-path="views/csv-export.js"><strong>csv-export.js</strong> CSV row formatting and explicit VLAN result status</div>
+            <div class="module" data-path="views/autosave-state.js"><strong>autosave-state.js</strong> Protect shared autosaves from stale tabs</div>
+            <div class="module" data-path="views/navigation-guards.js"><strong>navigation-guards.js</strong> Keyboard/editing and unload navigation guards</div>
+            <div class="module" data-path="views/vlan-menu.js"><strong>vlan-menu.js</strong> VLAN settings popup with presets</div>
+            <div class="module" data-path="views/merge-conflict.js"><strong>merge-conflict.js</strong> Join conflict resolution popup</div>
+            <div class="module" data-path="views/column-controls.js"><strong>column-controls.js</strong> Column reorder, hide/restore</div>
+            <div class="module" data-path="views/join-render.js"><strong>join-render.js</strong> Join column bar layout and cells</div>
+            <div class="module" data-path="views/header-edit.js"><strong>header-edit.js</strong> Inline editing for section metadata</div>
+            <div class="module" data-path="views/notes-popup.js"><strong>notes-popup.js</strong> Expandable notes popup</div>
+            <div class="module" data-path="views/input-validation.js"><strong>input-validation.js</strong> Real-time subnet input validation</div>
+            <div class="module" data-path="views/warning-badges.js"><strong>warning-badges.js</strong> Subnet warning indicators</div>
+            <div class="module" data-path="views/shortcut-hint.js"><strong>shortcut-hint.js</strong> Undo/redo shortcut hint</div>
+          </div>
+        </div>
+
+        <div class="layer layer-ui">
+          <h4>src/js/ui/ &mdash; Shared utilities (10 modules)</h4>
+          <p>Cross-cutting concerns used by both views and the page shell.</p>
+          <div class="module-grid">
+            <div class="module" data-path="ui/theme.js"><strong>theme.js</strong> Dark/light theme toggle with persistence</div>
+            <div class="module" data-path="ui/toast.js"><strong>toast.js</strong> Toast notification system</div>
+            <div class="module" data-path="ui/simple-mode.js"><strong>simple-mode.js</strong> Simple/advanced mode toggle and layout persistence</div>
+            <div class="module" data-path="ui/preferences.js"><strong>preferences.js</strong> Best-effort browser preference storage</div>
+            <div class="module" data-path="ui/page-utils.js"><strong>page-utils.js</strong> Shared tabs and ambient guide-page behavior</div>
+            <div class="module" data-path="ui/html-utils.js"><strong>html-utils.js</strong> Shared safe HTML escaping</div>
+            <div class="module" data-path="ui/input-feedback.js"><strong>input-feedback.js</strong> Associated validation messages</div>
+            <div class="module" data-path="ui/popup-position.js"><strong>popup-position.js</strong> Keep menus and editors inside the viewport</div>
+            <div class="module" data-path="ui/download.js"><strong>download.js</strong> One shared path for handing generated files to the browser</div>
+            <div class="module" data-path="ui/source-loader.js"><strong>source-loader.js</strong> Validate source responses on static hosts</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ BREWERY REVIEW ══════ -->
+    <section class="tab-panel" id="panel-brewery" role="tabpanel">
+
+      <h2>The Brewery Code Review</h2>
+      <p>What would happen if a network engineer, a designer and a roomful
+        of AI reviewers went for a beer? These edited excerpts from an early
+        design exercise capture the arguments that shaped the planner.</p>
+      <div class="play-setting">
+        February 16, 2026 &mdash; 4:00 PM<br>
+        Hops &amp; Handles Brewery, corner table by the window<br>
+        Duration: approximately 35 minutes
+      </div>
+
+      <h3 class="play-scene">Dramatis Personae</h3>
+      <div class="play-cast">
+        <div class="play-cast-member"><strong>Maya</strong> &mdash; slashwhat expert</div>
+        <div class="play-cast-member"><strong>Justin</strong> &mdash; senior network engineer</div>
+        <div class="play-cast-member"><strong>Sissy</strong> &mdash; novice associate</div>
+        <div class="play-cast-member"><strong>Cucumber</strong> &mdash; appsec expert</div>
+        <div class="play-cast-member"><strong>Franklin</strong> &mdash; designer / UX engineer</div>
+        <div class="play-cast-member"><strong>Pablo</strong> &mdash; senior coder, code smell detector</div>
+        <div class="play-cast-member"><strong>Roxy</strong> &mdash; QA / test automation engineer</div>
+        <div class="play-cast-member"><strong>Tomas</strong> &mdash; DevOps / SRE</div>
+        <div class="play-cast-member"><strong>Nkechi</strong> &mdash; technical writer</div>
+      </div>
+
+      <!-- ── OPENING ── -->
+      <h3 class="play-scene">Opening (4:00 PM)</h3>
+
+      <p class="play-line"><strong class="play-char char-lead">Team Lead:</strong> Alright everyone, thanks for coming. Maya's going to walk us through the slashwhat codebase. It's a client-side subnet splitter &mdash; zero backend, static HTML/CSS/JS. About 12,000 lines of code across 33 JS modules, 9 CSS files, 15 test files. Maya, give everyone the 30-second version.</p>
+
+      <p class="play-line"><strong class="play-char char-maya">Maya:</strong> Sure. You type a CIDR block like <code>10.0.0.0/8</code> and the app gives you an interactive table where you can split and join subnets in a binary tree. Color-coded, named, with VLAN macros, undo/redo, save/load, CSV export. Everything runs in the browser. No npm, no bundler in dev, no backend.</p>
+
+      <p class="play-line"><strong class="play-char char-lead">Team Lead:</strong> Perfect. Let's dig in. I want everyone heard, so jump in whenever. We're here to find what could go wrong.</p>
+
+      <!-- ── SCENE 1 ── -->
+      <h3 class="play-scene">Scene 1: UX &amp; Accessibility (4:17 PM)</h3>
+
+      <p class="play-line"><strong class="play-char char-franklin">Franklin:</strong> I reviewed every CSS file and the interaction layer. Let me start with what's good: the app uses CSS custom properties for theming &mdash; <code>tokens.css</code> defines the full dark/light palette. There are 11 color themes. aria-labels are on buttons, the table has proper labeling, and the about page uses proper <code>role="tablist"</code> and <code>aria-selected</code>.</p>
+
+      <p class="play-line"><strong class="play-char char-franklin">Franklin:</strong> But here's what's missing. The main table has no skip navigation. A screen reader user hitting this page gets the header, then the controls, then the table &mdash; with no way to jump to the content.</p>
+
+      <p class="play-line"><strong class="play-char char-franklin">Franklin:</strong> Focus management on re-render is partially handled &mdash; the orchestrator saves and restores focus to the active input. But when you split a subnet, focus doesn't move to the new rows. A sighted user sees them appear; a screen reader user has no idea what happened.</p>
+
+      <p class="play-line"><strong class="play-char char-sissy">Sissy:</strong> I actually experienced this! I split a subnet and had to scroll to find the new rows. If I were using a keyboard only, I'd be lost.</p>
+
+      <p class="play-line"><strong class="play-char char-franklin">Franklin:</strong> Exactly. After split/join, focus should move to the affected row, and there should be a live region announcement like "Subnet split into /25 and /25."</p>
+
+      <p class="play-line"><strong class="play-char char-franklin">Franklin:</strong> Color contrast &mdash; the row tinting uses 20% alpha hex overlays. On some themes, particularly Neon and Polar, the text contrast against the tinted background drops below WCAG AA (4.5:1). Nobody's measured this systematically.</p>
+
+      <p class="play-line"><strong class="play-char char-maya">Maya:</strong> That 20% was chosen by eyeball, not calculation. We should actually run the contrast ratios for every theme combination.</p>
+
+      <p class="play-line"><strong class="play-char char-franklin">Franklin:</strong> Mobile experience &mdash; the table doesn't horizontally scroll smoothly on phones. With 8+ columns visible, it becomes a pinch-zoom mess. Consider a sticky first column or a card layout for mobile.</p>
+
+      <p class="play-line"><strong class="play-char char-nkechi">Nkechi:</strong> On the topic of mobile &mdash; is there any onboarding for first-time users? I see the hero animation types a demo subnet, but it doesn't explain what's happening or why.</p>
+
+      <p class="play-line"><strong class="play-char char-franklin">Franklin:</strong> That's a great point. The animation shows typing <code>192.168.0.0/24</code> but a novice doesn't know what <code>/24</code> means. There's no tooltip, no "What is CIDR?" link, no hint text.</p>
+
+      <p class="play-line"><strong class="play-char char-sissy">Sissy:</strong> I literally googled "what does /24 mean" the first time. If the placeholder said "e.g., 192.168.0.0/24 (256 addresses)" I'd have understood immediately.</p>
+
+      <!-- ── SCENE 2 ── -->
+      <h3 class="play-scene">Scene 2: Network Engineering (4:22 PM)</h3>
+
+      <p class="play-line"><strong class="play-char char-justin">Justin:</strong> Let me talk about the subnet math. I went through <code>subnet.js</code>, <code>splitter.js</code>, <code>bitmask.js</code>, <code>ipv4.js</code>, <code>ipv6.js</code>, and all the test files. The math is correct. Bitwise operations are done properly. Network address normalization works. Broadcast calculation handles /31 point-to-point (RFC 3021) and /32 host routes correctly.</p>
+
+      <p class="play-line"><strong class="play-char char-justin">Justin:</strong> The VLAN macro system is genuinely useful. <code>{o3}</code>, <code>{id}*100+{o3}</code>, <code>{seq 100:1}</code> &mdash; these are real patterns network teams use. The digit-slicing modifiers are a nice touch for complex VLAN schemes.</p>
+
+      <p class="play-line"><strong class="play-char char-justin">Justin:</strong> Edge cases I checked: <code>0.0.0.0/0</code> works, /32 host routes handled correctly, /31 point-to-point correctly shows 2 usable (RFC 3021), IPv6 /128 /64 /48 all correct, v4-mapped IPv6 parsed correctly.</p>
+
+      <p class="play-line"><strong class="play-char char-justin">Justin:</strong> The RFC range lookups in <code>constants.js</code> are comprehensive &mdash; RFC 1918, 5737, 6598, 3927, and IPv6 equivalents. When I split a subnet, I see "Private-Use (Class C)" for <code>192.168.0.0/24</code>. That's helpful.</p>
+
+      <!-- ── CLOSING ── -->
+
+      <p class="play-line"><strong class="play-char char-justin">Justin:</strong> To the subnets that don't overlap.</p>
+
+      <p class="play-line"><strong class="play-char char-lead">Everyone:</strong> Cheers.</p>
+
+      <p class="play-dir">(End of excerpts. Session concluded at 4:45 PM. Two pitchers consumed. All subnets accounted for.)</p>
+
+    </section>
+
+  </main>
+
+  <footer class="about-footer">
+    <p>
+      &copy; 2026 slashwhat. Licensed under
+      <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT License</a>.
+      Free for non-commercial use. License must be preserved.
+    </p>
+  </footer>
+
+</div>
+
+<script type="module" src="js/page-shell.js"></script>
+<script type="module" src="js/about.js"></script>
+
+</body>
+</html>

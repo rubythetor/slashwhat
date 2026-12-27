@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://slashwhat.net/ai/schema.json",
+  "title": "SlashWhat planner commands v3",
+  "description": "See /ai-instructions for the workflow and /ai for the console. Pass one command or an ordered array to propose. Review details(proposalId) before apply(proposalId). Use propose for address parsing, current IDs, VLAN expressions, conflicts and capacity checks. expectedRevision belongs in the options argument, outside the command.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/command"
+    },
+    {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/command"
+      }
+    }
+  ],
+  "$defs": {
+    "id": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+    "command": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["action"],
+          "properties": {
+            "action": {"const":"setDisplay"},
+            "layout": {"enum":["simple","advanced"]},
+            "columns": {"type":"array","uniqueItems":true,"minItems":1,"items":{"enum":["subnet","name","desc","notes","vlan","netmask","wildcard","range","usable","ips","hosts","join"]},"description":"Visible columns in order. End with join. Requires advanced layout."},
+            "colorMode": {"enum":["sibling","cousins","cycle","alternating","zebra","manual","none"]},
+            "theme": {"enum":["Pastel","Excel","Moody","Neon","Mid-Mod","Terminal","Rainbow","Forest","Ocean","Mountain","Desert","Polar","Canada","USA","Nigeria","Cuba","India","South Korea"]},
+            "altColors": {"type":"array","minItems":2,"maxItems":2,"items":{"type":"string","pattern":"^#[0-9A-Fa-f]{6}$"}},
+            "ips": {"enum":["locale","si","si1","raw"]},
+            "hosts": {"enum":["locale","si","si1","raw"]},
+            "rangeStyle": {"enum":["short","shorter","full","tail","dots"]},
+            "rangeSeparator": {"enum":["-"," - ","–","—"," to "," To ",":","_"," "]},
+            "usableStyle": {"enum":["short","shorter","full","tail","dots"]},
+            "usableSeparator": {"enum":["-"," - ","–","—"," to "," To ",":","_"," "]},
+            "notesLines": {"enum":["1","2","3","all"]},
+            "notesSize": {"enum":["normal","small","smallest"]},
+            "cellPad": {"type":"integer","minimum":1,"maximum":12},
+            "rowFontSize": {"type":"number","minimum":0.55,"maximum":1.25},
+            "hdrFontSize": {"type":"number","minimum":0.55,"maximum":1.75}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "action",
+            "cidr"
+          ],
+          "properties": {
+            "action": {
+              "const": "add"
+            },
+            "cidr": {
+              "type": "string",
+              "minLength": 1,
+              "description": "IPv4 or IPv6 subnet in CIDR notation."
+            },
+            "name": {"type": "string", "description": "Section name. Use setName for a subnet label."},
+            "sectionId": {
+              "description": "User-defined digits for VLAN calculations, or an empty string. Use forestId to target a section.",
+              "type": "string",
+              "pattern": "^[0-9]*$"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "action",
+            "nodeId"
+          ],
+          "properties": {
+            "action": {
+              "const": "split"
+            },
+            "nodeId": {"$ref": "#/$defs/id", "description": "Tree node ID. For join use the siblings’ shared parentId."},
+            "prefix": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "description": "IPv4 target longer than the leaf prefix. Omit to bisect either address family."
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "action",
+            "nodeId"
+          ],
+          "properties": {
+            "action": {
+              "const": "join"
+            },
+            "nodeId": {"$ref": "#/$defs/id", "description": "Tree node ID. For join use the siblings’ shared parentId."},
+            "label": {"type": "string"},
+            "description": {"type": "string"},
+            "notes": {"type": "string"}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "action",
+            "nodeId",
+            "name"
+          ],
+          "properties": {
+            "action": {
+              "const": "setName"
+            },
+            "nodeId": {"$ref": "#/$defs/id", "description": "Tree node ID. For join use the siblings’ shared parentId."},
+            "name": {"type": "string", "description": "Subnet label for this node."}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["action","nodeId"],
+          "properties": {
+            "action": {"const": "editNode"},
+            "nodeId": {"$ref": "#/$defs/id", "description": "Tree node ID. For join use the siblings’ shared parentId."},
+            "label": {"type": "string"},
+            "separator": {"type": "string"},
+            "description": {"type": "string"},
+            "notes": {"type": "string"},
+            "color": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "action",
+            "forestId"
+          ],
+          "properties": {
+            "action": {
+              "const": "editSection"
+            },
+            "forestId": {"$ref": "#/$defs/id", "description": "Internal section ID."},
+            "name": {"type": "string", "description": "Section name. Use setName for a subnet label."},
+            "sectionId": {
+              "description": "User-defined digits for VLAN calculations, or an empty string. Use forestId to target a section.",
+              "type": "string",
+              "pattern": "^[0-9]*$"
+            },
+            "description": {"type": "string"},
+            "notes": {"type": "string"},
+            "vlanTemplate": {"type": "string"}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "action",
+            "forestId",
+            "template"
+          ],
+          "properties": {
+            "action": {
+              "const": "setVlan"
+            },
+            "forestId": {"$ref": "#/$defs/id", "description": "Internal section ID."},
+            "template": {"type": "string"}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "action",
+            "template"
+          ],
+          "properties": {
+            "action": {
+              "const": "setGlobalVlan"
+            },
+            "template": {"type": "string"},
+            "presetName": {"type": "string"},
+            "clearOverrides": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "action",
+            "mode"
+          ],
+          "properties": {
+            "action": {
+              "const": "setNaming"
+            },
+            "mode": {
+              "enum": [
+                "automatic",
+                "manual"
+              ]
+            },
+            "conversion": {
+              "enum": [
+                "convert",
+                "clear"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "dependentSchemas": {
+            "conversion": {
+              "properties": {
+                "mode": {
+                  "const": "automatic"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "action",
+            "forestId",
+            "direction"
+          ],
+          "properties": {
+            "action": {
+              "const": "move"
+            },
+            "forestId": {"$ref": "#/$defs/id", "description": "Internal section ID."},
+            "direction": {
+              "type": "integer",
+              "enum": [
+                -1,
+                1
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "action",
+            "forestId"
+          ],
+          "properties": {
+            "action": {
+              "const": "toggleCollapse"
+            },
+            "forestId": {"$ref": "#/$defs/id", "description": "Internal section ID."}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "action",
+            "forestId"
+          ],
+          "properties": {
+            "action": {
+              "const": "remove"
+            },
+            "forestId": {"$ref": "#/$defs/id", "description": "Internal section ID."}
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

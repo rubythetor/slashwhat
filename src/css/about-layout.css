@@ -1,0 +1,241 @@
+/*! © 2026 slashwhat. MIT License. */
+/* about-layout.css — Secondary-page frame: header link, ambient background, content area and tabs. */
+
+/* ── Return-to-app link in the header ──────────────────── */
+
+/* Lift header above the z-index:0 ambient layer on this page. */
+.app-header { position: relative; z-index: 1; }
+
+.back-to-app {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  margin-right: 16px;
+  transition: color var(--transition-fast);
+}
+
+.back-to-app:hover { color: var(--text-primary); }
+
+/* ── Ambient background — blurred theme-colored orbs ───── */
+/* Colors set by about.js from the user's active color theme. */
+
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-bg::before,
+.ambient-bg::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.12;
+  animation: ambient-drift 90s ease-in-out infinite alternate;
+}
+
+.ambient-bg::before {
+  width: 600px;
+  height: 600px;
+  top: -10%;
+  left: -5%;
+  background: var(--ambient-c1, #7DD3FC);
+}
+
+.ambient-bg::after {
+  width: 500px;
+  height: 500px;
+  bottom: -10%;
+  right: -5%;
+  background: var(--ambient-c2, #FCA5A5);
+  animation-delay: -40s;
+  animation-duration: 110s;
+}
+
+/* Third orb via a child span injected by about.js */
+.ambient-orb {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  top: 40%;
+  left: 50%;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.09;
+  background: var(--ambient-c3, #BEF264);
+  animation: ambient-drift 120s ease-in-out infinite alternate-reverse;
+  pointer-events: none;
+}
+
+/* Dot wave — a grid of tiny theme-colored dots with a diagonal mask
+   that rolls from upper-left to lower-right, creating a subtle ripple. */
+.dot-wave {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, var(--ambient-c1) 1px, transparent 1px),
+    radial-gradient(circle, var(--ambient-c2) 1px, transparent 1px),
+    radial-gradient(circle, var(--ambient-c3) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px, 48px 48px;
+  background-position: 0 0, 16px 16px, 32px 8px;
+  opacity: 0.09;
+  -webkit-mask-image: repeating-linear-gradient(
+    135deg, rgba(0,0,0,0.6) 0px, rgba(0,0,0,0.05) 100px, rgba(0,0,0,0.6) 200px);
+  mask-image: repeating-linear-gradient(
+    135deg, rgba(0,0,0,0.6) 0px, rgba(0,0,0,0.05) 100px, rgba(0,0,0,0.6) 200px);
+  animation: dot-wave-roll 14s linear infinite;
+}
+
+@keyframes dot-wave-roll {
+  to {
+    -webkit-mask-position: 200px 200px;
+    mask-position: 200px 200px;
+  }
+}
+
+/* Light mode: boost visibility against bright backgrounds */
+[data-theme="light"] .ambient-bg::before,
+[data-theme="light"] .ambient-bg::after {
+  opacity: 0.18;
+  filter: blur(100px);
+}
+
+[data-theme="light"] .ambient-orb {
+  opacity: 0.14;
+  filter: blur(100px);
+}
+
+[data-theme="light"] .dot-wave { opacity: 0.13; }
+
+@keyframes ambient-drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(8px, -10px) scale(1.02); }
+  66%  { transform: translate(-6px, 7px) scale(0.98); }
+  100% { transform: translate(4px, -4px) scale(1.01); }
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-bg::before,
+  .ambient-bg::after,
+  .ambient-orb,
+  .dot-wave,
+  .stat-number {
+    animation: none;
+  }
+  .stat-card:hover,
+  .concept-card:hover,
+  .rules-section:hover,
+  .module[data-path]:hover {
+    transform: none;
+  }
+}
+
+/* ── Page content area ─────────────────────────────────── */
+
+.about-content {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-xl) 64px;
+}
+
+.about-logo-link {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.about-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 24px;
+  letter-spacing: -0.02em;
+}
+
+/* ── Tab bar ───────────────────────────────────────────── */
+
+.tab-bar {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+  overflow-x: auto;
+}
+
+.tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 10px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.tab:hover { color: var(--text-primary); }
+.tab.tab-accent,
+.tab.tab-accent:hover,
+.tab.tab-accent.active { color: var(--accent-c1, var(--text-primary)); }
+
+.tab.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--accent-c1, var(--text-primary));
+}
+
+/* ── Tab panels ────────────────────────────────────────── */
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.tab-panel h2 {
+  font-size: 1.15rem;
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+}
+
+.tab-panel h3 {
+  font-size: 0.95rem;
+  margin: 28px 0 12px;
+  color: var(--text-secondary);
+}
+
+.tab-panel p {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  margin: 0 0 12px;
+}
+
+.tab-panel strong { color: var(--text-primary); }
+
+.tab-panel code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background: var(--surface);
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+.tab-panel pre {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+  overflow-x: auto;
+  margin: 12px 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.tab-panel pre code { background: none; padding: 0; }

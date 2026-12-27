@@ -1,0 +1,7 @@
+/*! © 2026 slashwhat. MIT License. */
+/* Guide CSS entrypoint keeps secondary-page rules out of the calculator. */
+/* Order matters: about-story.css ends with the responsive overrides. */
+@import './about-layout.css';
+@import './about-content.css';
+@import './about-code.css';
+@import './about-story.css';
